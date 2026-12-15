@@ -1,0 +1,13 @@
+<app name="XTML Versions — Visual Studio Code" version="0.1.0">
+  <head>
+    <title>Visual Studio Code — XTML Versions</title>
+    <theme mode="dark" color="#1e1e1e" accent="#007acc" />
+  </head>
+  <page route="/vscode">
+    <container center="true">
+      <h1>Visual Studio Code</h1>
+      <text>One XTML source powers the VS Code recreation. The chosen release changes the simulated interface and documented feature set; it does not create a separate XTML file.</text>
+      <text>Only verified historical details should be attributed to a specific release.</text>
+    </container>
+  </page>
+</app>
