@@ -1,13 +1,62 @@
-<app name="XTML Versions — Microsoft Visual Studio" version="0.1.0">
+<app name="XTML Versions — Microsoft Visual Studio" version="0.2.0">
   <head>
-    <title>Microsoft Visual Studio — XTML Versions</title>
-    <theme mode="dark" color="#17152b" accent="#9b7bdb" />
+    <title>Visual Studio Experience — XTML Versions</title>
+    <theme mode="dark" color="#1b1a1f" accent="#9b75c9" />
   </head>
   <page route="/visual-studio">
-    <container center="true">
-      <h1>Microsoft Visual Studio</h1>
-      <text>One XTML source powers the Visual Studio recreation. The chosen generation and edition adapt the simulated interface without creating a separate XTML file.</text>
-      <text>Only verified historical details should be attributed to a specific release.</text>
-    </container>
+    <header class="bar"><a href="index.html" class="brand"><span class="mark">X</span> XTML Versions</a><div class="bar-title" id="release-title">Microsoft Visual Studio · Simulation</div><a class="back" href="index.html">← All experiences</a></header>
+    <main class="window">
+      <div class="titlebar"><span class="vs-symbol">▦</span><b id="window-name">Microsoft Visual Studio</b><span class="title-spacer"></span><select id="release"><option value="2005">2005</option><option value="2010">2010</option><option value="2015">2015</option><option value="2019">2019</option><option value="2022">2022</option></select></div>
+      <nav class="menu"><span>File</span><span>Edit</span><span>View</span><span>Project</span><span>Build</span><span>Debug</span><span>Team</span><span>Tools</span><span>Window</span><span>Help</span></nav>
+      <div class="toolbar"><button>＋ New</button><button>Open</button><button>Save</button><i></i><button>▶ Start</button><span class="config">Debug　⌄　 Any CPU　⌄</span></div>
+      <div class="workspace">
+        <aside class="toolbox"><div class="pane-title">TOOLBOX</div><div>▸ Common Controls</div><div>▸ Containers</div><div>▸ Menus &amp; Toolbars</div><div>▸ Data</div></aside>
+        <section class="editor"><div class="doc-tab">▤ Program.cs <span>×</span></div><div class="path">XTMLDemo　›　Program.cs</div><div class="code"><div class="numbers">1<br/>2<br/>3<br/>4<br/>5<br/>6<br/>7<br/>8<br/>9<br/>10<br/>11</div><pre><span class="comment">using</span> System;
+
+<span class="keyword">namespace</span> XTMLDemo
+{
+    <span class="keyword">class</span> Program
+    {
+        <span class="keyword">static void</span> Main()
+        {
+            Console.WriteLine(<span class="string">"Hello, Visual Studio!"</span>);
+        }
+    }
+}</pre></div><div class="output" id="output"><div class="pane-title">OUTPUT　　ERROR LIST　　PACKAGE MANAGER</div><p>Build output is simulated in this educational interface.</p><p>Ready. No project has been compiled.</p></div></section>
+        <aside class="solution"><div class="pane-title">SOLUTION EXPLORER</div><div>▾ Solution 'XTMLDemo'</div><div class="indent">▾ XTMLDemo</div><div class="indent2">▤ Properties</div><div class="indent2">▤ References</div><div class="indent2 selected">▤ Program.cs</div><div class="indent2">▤ App.config</div><div class="pane-title properties-title">PROPERTIES</div><div class="property">Name <span>Program.cs</span></div><div class="property">Build Action <span>Compile</span></div></aside>
+      </div>
+      <div class="status"><span>Ready</span><span id="status-version">Visual Studio 2022</span><span>Ln 8　Col 13</span></div>
+    </main>
+    <div class="controls"><button id="toggle-output">Show / hide output</button><button id="run-build">Build (simulation)</button><span>Visual interface only · no real compilation</span></div>
+    <footer>Visual Studio is a trademark of Microsoft Corporation. This independent project is not affiliated with Microsoft. Build and debug actions are visual demonstrations only.</footer>
   </page>
+  <style>
+    *{box-sizing:border-box}body{background:#111014;color:#dedbe4;font-family:Segoe UI,Arial,sans-serif;font-size:13px}.bar{height:52px;background:#211e25;border-bottom:1px solid #39333f;display:flex;align-items:center;padding:0 18px;gap:22px}.brand{color:#eee;text-decoration:none;font-weight:700;display:flex;align-items:center;gap:9px}.mark{background:#9b75c9;color:#160e20;padding:6px 9px;border-radius:5px}.bar-title{flex:1;text-align:center;color:#aaa}.back{color:#c5a9e8;text-decoration:none}.window{width:min(1250px,calc(100% - 32px));margin:20px auto;border:1px solid #51495a;box-shadow:0 18px 70px #0009;background:#242129}.titlebar{height:42px;display:flex;align-items:center;padding:0 12px;gap:10px;background:#302b35}.vs-symbol{color:#c7a4f1;font-size:20px}.title-spacer{flex:1}.titlebar select{background:#201c24;color:#eee;border:1px solid #5b5065;padding:5px}.menu{height:31px;display:flex;align-items:center;gap:17px;padding:0 13px;background:#28242c;color:#d5d0db}.toolbar{height:39px;display:flex;align-items:center;gap:7px;padding:0 10px;background:#322d37;border-bottom:1px solid #4b4351}.toolbar button,.controls button{background:#403847;border:1px solid #665a70;border-radius:4px;color:#eee;padding:6px 10px}.toolbar i{height:23px;border-left:1px solid #5b5261;margin:0 5px}.config{margin-left:auto;color:#c8bdcf;font-size:11px}.workspace{height:550px;display:grid;grid-template-columns:185px 1fr 245px}.toolbox,.solution{background:#28242d;padding:12px 9px;color:#c7c0ce;font-size:11px}.pane-title{font-size:10px;letter-spacing:1px;color:#e1d9e8;padding:5px 0 13px;border-bottom:1px solid #49414f;margin-bottom:10px}.toolbox div:not(.pane-title){padding:7px 3px}.editor{min-width:0;display:flex;flex-direction:column;background:#1e1d22}.doc-tab{height:35px;padding:10px 14px;background:#29252e;border-bottom:1px solid #514858;border-top:2px solid #9b75c9}.doc-tab span{float:right}.path{padding:9px 15px;color:#8f8798;font-size:11px}.code{display:flex;gap:18px;flex:1;padding:10px 0;overflow:auto}.numbers{min-width:38px;text-align:right;color:#77717d;line-height:1.8;padding-left:9px}.code pre{margin:0;font:13px/1.8 Consolas,monospace;color:#dedbe4}.comment{color:#6a9955}.keyword{color:#c586c0}.string{color:#ce9178}.output{height:140px;border-top:1px solid #504858;background:#242129;padding:9px 13px;color:#aaa;font-size:11px}.output p{margin:8px 0}.output.hidden{display:none}.solution>div:not(.pane-title){padding:6px 3px}.indent{padding-left:15px!important}.indent2{padding-left:30px!important}.selected{background:#44384e;color:#fff}.properties-title{margin-top:28px}.property{display:flex;justify-content:space-between;color:#aaa;font-size:10px}.property span{color:#ddd}.status{height:23px;background:#6f4b91;color:white;display:flex;justify-content:space-between;padding:4px 10px;font-size:10px}.controls{width:min(1250px,calc(100% - 32px));margin:14px auto;display:flex;gap:10px;align-items:center}.controls span{margin-left:auto;color:#888;font-size:11px}footer{text-align:center;color:#777;font-size:11px;padding:22px;line-height:1.6}@media(max-width:750px){.bar-title{display:none}.menu span:nth-child(n+6){display:none}.workspace{grid-template-columns:110px 1fr;height:520px}.solution{display:none}.toolbox{padding:8px 5px}.code pre{font-size:11px}.controls{flex-wrap:wrap}.controls span{width:100%;margin:0}}
+  </style>
+  <script>
+    (function(){
+      var select=document.getElementById("release");
+      var params=new URLSearchParams(window.location.search);
+      var saved=null;
+      try{saved=localStorage.getItem("xtml-versions:vs")}catch(e){}
+      var initial=params.get("version")||saved||"2022";
+      if(["2005","2010","2015","2019","2022"].indexOf(initial)===-1)initial="2022";
+      select.value=initial;
+      function update(){
+        var v=select.value;
+        document.getElementById("release-title").textContent="Microsoft Visual Studio "+v+" · Simulation";
+        document.getElementById("window-name").textContent="Microsoft Visual Studio "+v;
+        document.getElementById("status-version").textContent="Visual Studio "+v;
+        try{localStorage.setItem("xtml-versions:vs",v)}catch(e){}
+      }
+      select.addEventListener("change",update);
+      document.getElementById("toggle-output").addEventListener("click",function(){document.getElementById("output").classList.toggle("hidden")});
+      document.getElementById("run-build").addEventListener("click",function(){
+        var panel=document.getElementById("output");
+        panel.classList.remove("hidden");
+        panel.innerHTML='<div class="pane-title">OUTPUT　　ERROR LIST　　PACKAGE MANAGER</div><p>XTML Versions: simulated build requested for Visual Studio '+select.value+'.</p><p>This demo does not compile or execute projects.</p>';
+      });
+      update();
+    })();
+  </script>
 </app>
