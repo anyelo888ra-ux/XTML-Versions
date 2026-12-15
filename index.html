@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090e1b">
+<meta name="description" content="Explore independent browser-based recreations of Visual Studio Code and Microsoft Visual Studio across selected versions.">
+<title>XTML Versions — IDE History Explorer</title><link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<main class="shell">
+<header class="top"><div class="brand"><span class="logo" aria-hidden="true">X</span><span>XTML Versions</span></div><span class="pill">FREE · WEB EXPERIENCE</span></header>
+<section class="hero"><div class="eyebrow">A journey through developer tools</div><h1>Explore the evolution of your IDE.</h1><p>Choose a development environment, select a release and explore an independent browser-based recreation. No installer required.</p></section>
+<section class="chooser" aria-label="Choose a product">
+<article class="product"><div class="glyph" aria-hidden="true">⌘</div><h2>Visual Studio Code</h2><p>Explore the lightweight code editor's evolving interface and tools.</p><button data-product="vscode" aria-pressed="false">Explore VS Code</button></article>
+<article class="product"><div class="glyph" aria-hidden="true">▣</div><h2>Microsoft Visual Studio</h2><p>Explore generations of the full integrated development environment.</p><button data-product="visualstudio" aria-pressed="false">Explore Visual Studio</button></article>
+</section>
+<section class="selector" id="selector" aria-labelledby="chosen-title"><div class="selector-head"><div><div class="eyebrow">Version selector</div><h2 id="chosen-title">Choose a release</h2></div><button class="secondary" id="reset" type="button">Reset</button></div>
+<label for="version">Available catalog entries</label><select id="version"></select><div class="preview"><strong>Experience preview</strong><p id="chosen-note">Choose a version to see its description.</p></div>
+<div class="actions"><button class="primary" id="open-simulator" type="button">Open experience →</button></div></section>
+<section class="workspace hidden" id="workspace" aria-label="Simulated IDE preview"><div class="windowbar"><span class="dots">● ● ●</span><strong id="window-title">XTML Versions Preview</strong><button class="secondary" id="back">Back to selector</button></div><div class="ide"><aside class="activity">▤<br>⌕<br>⑂<br>▦</aside><aside class="explorer"><b>EXPLORER</b><p id="explorer-label">PROJECT</p><div>▾ src</div><div class="file">　▤ index.js</div><div class="file">　▤ README.md</div><div>▸ public</div></aside><section class="editor"><div class="tab">index.js</div><pre><span class="muted">// XTML Versions — interface recreation</span>
+<span class="kw">const</span> project = {
+  name: <span class="str">"XTML Versions"</span>,
+  product: <span class="str" id="code-product">"Visual Studio Code"</span>,
+  selectedRelease: <span class="str" id="code-version">"1.0"</span>,
+  mode: <span class="str">"simulation"</span>
+};
+
+<span class="kw">function</span> <span class="fn">runDemo</span>() {
+  <span class="kw">return</span> <span class="str">"Welcome to XTML Versions!"</span>;
+}</pre><div class="status"><span>● Ready</span><span>UTF-8　Spaces: 2　JavaScript</span></div></section></div></section>
+<aside class="notice"><strong>Independent simulation:</strong> XTML Versions is not affiliated with Microsoft. These are educational interface recreations, not the original IDEs. Simulated tools do not perform real builds, debugging or extension execution unless explicitly implemented.</aside>
+<footer class="footer">Built with XTML · Open source · Your selection is saved in this browser</footer>
+</main><script src="assets/app.js" defer></script>
+</body></html>
