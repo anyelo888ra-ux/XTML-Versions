@@ -1,0 +1,13 @@
+<app name="XTML Versions — Microsoft Visual Studio" version="0.1.0">
+  <head>
+    <title>Microsoft Visual Studio — XTML Versions</title>
+    <theme mode="dark" color="#17152b" accent="#9b7bdb" />
+  </head>
+  <page route="/visual-studio">
+    <container center="true">
+      <h1>Microsoft Visual Studio</h1>
+      <text>One XTML source powers the Visual Studio recreation. The chosen generation and edition adapt the simulated interface without creating a separate XTML file.</text>
+      <text>Only verified historical details should be attributed to a specific release.</text>
+    </container>
+  </page>
+</app>
