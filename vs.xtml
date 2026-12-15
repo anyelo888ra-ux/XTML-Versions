@@ -54,7 +54,7 @@
       document.getElementById("run-build").addEventListener("click",function(){
         var panel=document.getElementById("output");
         panel.classList.remove("hidden");
-        panel.innerHTML='<div class="pane-title">OUTPUT　　ERROR LIST　　PACKAGE MANAGER</div><p>XTML Versions: simulated build requested for Visual Studio '+select.value+'.</p><p>This demo does not compile or execute projects.</p>';
+        var lt=String.fromCharCode(60);panel.textContent="OUTPUT　　ERROR LIST　　PACKAGE MANAGER\\nXTML Versions: simulated build requested for Visual Studio "+select.value+".\\nThis demo does not compile or execute projects.";
       });
       update();
     })();
