@@ -59,8 +59,13 @@ No commands are executed here.
       document.getElementById("change-file").addEventListener("click",function(){
         var tab=document.querySelector(".tab.active");
         var pre=document.querySelector(".code-area pre");
-        if(tab.textContent.indexOf("welcome.js")!==-1){tab.innerHTML="index.xtml";pre.textContent='<app name="XTML Versions">\n  <page route="/vscode">\n    <text>Welcome!</text>\n  </page>\n</app>'}
-        else{tab.innerHTML="▤ welcome.js <span>×</span>";pre.textContent='// Welcome to XTML Versions\nconst release = "'+select.value+'";\nfunction welcome() {\n  return "Hello, developer!";\n}\nwelcome();'}
+        if(tab.textContent.indexOf("welcome.js")!==-1){
+          tab.textContent="index.xtml";
+          pre.textContent='XTML source preview\\napp: XTML Versions\\npage: /vscode\\ntext: Welcome!';
+        }else{
+          tab.textContent="welcome.js";
+          pre.textContent='// Welcome to XTML Versions\\nconst release = "'+select.value+'";\\nfunction welcome() {\\n  return "Hello, developer!";\\n}\\nwelcome();';
+        }
       });
       document.querySelectorAll("[data-panel]").forEach(function(button){
         button.addEventListener("click",function(){
