@@ -39,6 +39,12 @@ jobs:
           npm install --prefix compiler
           npm run build --prefix compiler
 
+      - name: Validate XTML source syntax
+        run: |
+          node compiler/dist/cli.js check source/index.xtml
+          node compiler/dist/cli.js check source/vscode.xtml
+          node compiler/dist/cli.js check source/vs.xtml
+
       - name: Compile the three XTML entry points
         run: |
           mkdir -p site
