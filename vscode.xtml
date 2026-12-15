@@ -1,13 +1,76 @@
-<app name="XTML Versions — Visual Studio Code" version="0.1.0">
+<app name="XTML Versions — Visual Studio Code" version="0.2.0">
   <head>
-    <title>Visual Studio Code — XTML Versions</title>
+    <title>VS Code Experience — XTML Versions</title>
     <theme mode="dark" color="#1e1e1e" accent="#007acc" />
   </head>
   <page route="/vscode">
-    <container center="true">
-      <h1>Visual Studio Code</h1>
-      <text>One XTML source powers the VS Code recreation. The chosen release changes the simulated interface and documented feature set; it does not create a separate XTML file.</text>
-      <text>Only verified historical details should be attributed to a specific release.</text>
-    </container>
+    <header class="bar"><a href="index.html" class="brand"><span class="mark">X</span> XTML Versions</a><div class="bar-title" id="release-title">Visual Studio Code · Simulation</div><a class="back" href="index.html">← All experiences</a></header>
+    <main class="app">
+      <div class="menu"><span>File</span><span>Edit</span><span>Selection</span><span>View</span><span>Go</span><span>Run</span><span>Terminal</span><span>Help</span><div class="menu-spacer"></div><select id="release"><option value="1.0">1.0 · 2016</option><option value="1.50">1.50 · 2020</option><option value="1.70">1.70 · 2022</option><option value="1.90">1.90 · 2024</option></select></div>
+      <div class="ide">
+        <aside class="activity"><button class="active" data-panel="explorer" title="Explorer">▤</button><button data-panel="search" title="Search">⌕</button><button data-panel="source" title="Source control">⑂</button><button data-panel="extensions" title="Extensions">▦</button><div class="activity-bottom">⚙</div></aside>
+        <aside class="side" id="side-panel"><div class="side-heading" id="side-heading">EXPLORER</div><div class="side-caption">OPEN EDITORS</div><div class="tree selected">▤ welcome.js</div><div class="side-caption">XTML-DEMO</div><div class="tree">▾ src</div><div class="tree indent">▤ app.js</div><div class="tree indent">▤ index.xtml</div><div class="tree">▾ public</div><div class="tree indent">▧ icon.svg</div><div class="tree">▤ README.md</div></aside>
+        <section class="main-editor"><div class="tabs"><div class="tab active">▤ welcome.js <span>×</span></div><div class="tab">index.xtml</div></div><div class="breadcrumbs">src　›　welcome.js　›　editor</div><div class="code-area"><div class="line-numbers">1<br/>2<br/>3<br/>4<br/>5<br/>6<br/>7<br/>8<br/>9<br/>10<br/>11<br/>12<br/>13<br/>14</div><pre><span class="comment">// Welcome to XTML Versions</span>
+<span class="comment">// An educational interface recreation.</span>
+
+<span class="purple">const</span> editor = {
+  name: <span class="green">"Visual Studio Code"</span>,
+  release: <span id="code-release" class="green">"1.90"</span>,
+  environment: <span class="green">"browser"</span>,
+  isSimulation: <span class="orange">true</span>
+};
+
+<span class="purple">function</span> <span class="blue">welcome</span>() {
+  <span class="purple">return</span> <span class="green">"Hello, developer!"</span>;
+}
+
+welcome();</pre></div><div class="terminal hidden" id="terminal"><div class="terminal-head"><span>PROBLEMS</span><span>OUTPUT</span><span>DEBUG CONSOLE</span><b>TERMINAL</b><button id="close-terminal">×</button></div><pre>XTML Versions demo terminal
+This panel is a visual simulation.
+No commands are executed here.
+
+<span class="prompt">demo &gt;</span> Ready</pre></div><div class="status"><span>● Ready</span><span id="status-version">VS Code · 1.90</span><span>UTF-8　Spaces: 2　JavaScript</span></div></section>
+      </div>
+    </main>
+    <div class="controls"><button id="toggle-terminal">Show / hide terminal</button><button id="change-file">Switch open file</button><span>Interface demo · no real code execution</span></div>
+    <footer>Visual Studio Code is a trademark of Microsoft Corporation. This independent project is not affiliated with Microsoft and does not reproduce the original application.</footer>
   </page>
+  <style>
+    *{box-sizing:border-box}body{background:#111;color:#d4d4d4;font-family:Inter,Segoe UI,Arial,sans-serif;font-size:13px}.bar{height:54px;background:#181818;border-bottom:1px solid #303030;display:flex;align-items:center;padding:0 18px;gap:22px}.brand{color:#e8e8e8;text-decoration:none;font-weight:700;display:flex;align-items:center;gap:9px}.mark{background:#007acc;color:white;padding:6px 9px;border-radius:5px}.bar-title{flex:1;text-align:center;color:#aaa}.back{color:#9ecdf0;text-decoration:none}.app{margin:20px auto;width:min(1180px,calc(100% - 32px));border:1px solid #333;box-shadow:0 18px 70px #0008}.menu{height:39px;background:#252526;display:flex;align-items:center;gap:16px;padding:0 12px;color:#bbb}.menu-spacer{flex:1}.menu select{background:#333;color:#eee;border:1px solid #555;padding:5px}.ide{height:590px;display:grid;grid-template-columns:52px 220px 1fr;background:#1e1e1e}.activity{background:#333;display:flex;align-items:center;flex-direction:column;padding-top:10px;gap:10px}.activity button{width:50px;height:48px;border:0;background:transparent;color:#aaa;font-size:23px}.activity button.active{color:white;border-left:2px solid #fff}.activity-bottom{margin-top:auto;padding:15px;color:#aaa}.side{background:#252526;border-right:1px solid #333;padding:16px 10px;color:#bbb}.side-heading{font-size:11px;letter-spacing:1px;margin-bottom:25px}.side-caption{font-size:10px;color:#999;margin:15px 0 8px}.tree{padding:6px 4px}.indent{padding-left:22px}.selected{background:#37373d;color:white}.main-editor{min-width:0;display:flex;flex-direction:column}.tabs{height:39px;background:#252526;display:flex}.tab{padding:11px 16px;color:#aaa;border-right:1px solid #333}.tab.active{background:#1e1e1e;border-top:1px solid #007acc;color:#eee}.tab span{margin-left:18px}.breadcrumbs{padding:10px 20px;color:#888;font-size:11px}.code-area{display:flex;gap:20px;padding:8px 0;flex:1;overflow:auto}.line-numbers{color:#6e7681;text-align:right;line-height:1.8;padding-left:18px;min-width:42px}.code-area pre{font:13px/1.8 Consolas,monospace;color:#d4d4d4;margin:0}.comment{color:#6a9955}.purple{color:#c586c0}.green{color:#ce9178}.orange{color:#569cd6}.blue{color:#dcdcaa}.terminal{height:180px;border-top:1px solid #444;background:#181818}.terminal.hidden{display:none}.terminal-head{display:flex;gap:20px;padding:10px 15px;font-size:10px;color:#aaa}.terminal-head b{color:white}.terminal-head button{margin-left:auto;background:transparent;border:0;color:white}.terminal pre{font:12px/1.6 Consolas,monospace;padding:0 15px;color:#bbb}.prompt{color:#4ec9b0}.status{height:23px;background:#007acc;color:white;display:flex;justify-content:space-between;padding:3px 10px;font-size:10px;margin-top:auto}.controls{width:min(1180px,calc(100% - 32px));margin:14px auto;display:flex;align-items:center;gap:10px}.controls button{background:#292929;border:1px solid #555;color:#ddd;padding:9px 13px;border-radius:5px}.controls span{margin-left:auto;color:#888;font-size:11px}footer{text-align:center;color:#777;font-size:11px;padding:22px;line-height:1.6}@media(max-width:700px){.bar-title{display:none}.ide{grid-template-columns:42px 145px 1fr;height:520px}.side{padding:12px 6px}.menu span:nth-child(n+4){display:none}.controls{flex-wrap:wrap}.controls span{width:100%;margin:0}.code-area pre{font-size:11px}.status{font-size:9px}}
+  </style>
+  <script>
+    (function(){
+      var select=document.getElementById("release");
+      var params=new URLSearchParams(window.location.search);
+      var saved=null;
+      try{saved=localStorage.getItem("xtml-versions:vscode")}catch(e){}
+      var initial=params.get("version")||saved||"1.90";
+      if(["1.0","1.50","1.70","1.90"].indexOf(initial)===-1)initial="1.90";
+      select.value=initial;
+      function update(){
+        var v=select.value;
+        document.getElementById("release-title").textContent="Visual Studio Code "+v+" · Simulation";
+        document.getElementById("code-release").textContent='"'+v+'"';
+        document.getElementById("status-version").textContent="VS Code · "+v;
+        try{localStorage.setItem("xtml-versions:vscode",v)}catch(e){}
+      }
+      select.addEventListener("change",update);
+      document.getElementById("toggle-terminal").addEventListener("click",function(){document.getElementById("terminal").classList.toggle("hidden")});
+      document.getElementById("close-terminal").addEventListener("click",function(){document.getElementById("terminal").classList.add("hidden")});
+      document.getElementById("change-file").addEventListener("click",function(){
+        var tab=document.querySelector(".tab.active");
+        var pre=document.querySelector(".code-area pre");
+        if(tab.textContent.indexOf("welcome.js")!==-1){tab.innerHTML="index.xtml";pre.textContent='<app name="XTML Versions">\n  <page route="/vscode">\n    <text>Welcome!</text>\n  </page>\n</app>'}
+        else{tab.innerHTML="▤ welcome.js <span>×</span>";pre.textContent='// Welcome to XTML Versions\nconst release = "'+select.value+'";\nfunction welcome() {\n  return "Hello, developer!";\n}\nwelcome();'}
+      });
+      document.querySelectorAll("[data-panel]").forEach(function(button){
+        button.addEventListener("click",function(){
+          document.querySelectorAll("[data-panel]").forEach(function(item){item.classList.remove("active")});
+          button.classList.add("active");
+          var names={explorer:"EXPLORER",search:"SEARCH",source:"SOURCE CONTROL",extensions:"EXTENSIONS"};
+          document.getElementById("side-heading").textContent=names[button.dataset.panel];
+        });
+      });
+      update();
+    })();
+  </script>
 </app>
