@@ -1,4 +1,4 @@
-name: Deploy XTML Versions to GitHub Pages
+name: Compile XTML and deploy to GitHub Pages
 
 on:
   push:
@@ -18,25 +18,44 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout XTML Versions
         uses: actions/checkout@v4
+        with:
+          path: source
 
-      - name: Validate required files
+      - name: Checkout XTML compiler
+        uses: actions/checkout@v4
+        with:
+          repository: anyelo888ra-ux/XTML
+          path: compiler
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install and build XTML compiler
         run: |
-          test -f index.html
-          test -f assets/styles.css
-          test -f assets/app.js
-          test -f index.xtml
-          test -f vscode.xtml
-          test -f vs.xtml
+          npm install --prefix compiler
+          npm run build --prefix compiler
+
+      - name: Compile the three XTML entry points
+        run: |
+          mkdir -p site
+          node compiler/dist/cli.js build source/index.xtml -o site/index.html
+          node compiler/dist/cli.js build source/vscode.xtml -o site/vscode.html
+          node compiler/dist/cli.js build source/vs.xtml -o site/vs.html
+          test -s site/index.html
+          test -s site/vscode.html
+          test -s site/vs.html
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
-      - name: Upload static site
+      - name: Upload compiled website
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: site
 
   deploy:
     environment:
