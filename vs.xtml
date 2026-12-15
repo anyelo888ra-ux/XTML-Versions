@@ -10,7 +10,7 @@
       <nav class="menu"><span>File</span><span>Edit</span><span>View</span><span>Project</span><span>Build</span><span>Debug</span><span>Team</span><span>Tools</span><span>Window</span><span>Help</span></nav>
       <div class="toolbar"><button>＋ New</button><button>Open</button><button>Save</button><i></i><button>▶ Start</button><span class="config">Debug　⌄　 Any CPU　⌄</span></div>
       <div class="workspace">
-        <aside class="toolbox"><div class="pane-title">TOOLBOX</div><div>▸ Common Controls</div><div>▸ Containers</div><div>▸ Menus &amp; Toolbars</div><div>▸ Data</div></aside>
+        <aside class="toolbox"><div class="pane-title">TOOLBOX</div><div>▸ Common Controls</div><div>▸ Containers</div><div>▸ Menus and Toolbars</div><div>▸ Data</div></aside>
         <section class="editor"><div class="doc-tab">▤ Program.cs <span>×</span></div><div class="path">XTMLDemo　›　Program.cs</div><div class="code"><div class="numbers">1<br/>2<br/>3<br/>4<br/>5<br/>6<br/>7<br/>8<br/>9<br/>10<br/>11</div><pre><span class="comment">using</span> System;
 
 <span class="keyword">namespace</span> XTMLDemo
