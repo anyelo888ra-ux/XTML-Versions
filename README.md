@@ -1,46 +1,71 @@
 # XTML Versions
 
-**Explore the evolution of Visual Studio Code and Microsoft Visual Studio — right in your browser.**
+**Explore the evolution of Visual Studio Code and Microsoft Visual Studio — directly in your browser.**
 
-XTML Versions is an independent, free, web-based project for exploring educational recreations of development-environment interfaces across selected releases.
+XTML Versions is a free, independent educational recreation of selected development-environment interfaces. It uses the real XTML compiler from [anyelo888ra-ux/XTML](https://github.com/anyelo888ra-ux/XTML).
 
-> This project is not affiliated with or endorsed by Microsoft. It does not distribute Microsoft software or include the complete original IDEs, proprietary engines, or licensed binaries.
+> This is not Microsoft software, is not affiliated with Microsoft, and does not include the original IDE engines, proprietary binaries, compilers, debuggers or extension systems.
 
-## Project structure
+## The three XTML source files
 
-The project keeps exactly three main XTML source files:
+| Source | Purpose | Compiled output |
+| --- | --- | --- |
+| `index.xtml` | Product and version selector | `index.html` |
+| `vscode.xtml` | Version-adaptive VS Code interface | `vscode.html` |
+| `vs.xtml` | Generation-adaptive Visual Studio interface | `vs.html` |
 
-| File | Purpose |
-| --- | --- |
-| `index.xtml` | Product and version selector |
-| `vscode.xtml` | Visual Studio Code experience; adapts to the selected version |
-| `vs.xtml` | Microsoft Visual Studio experience; adapts to the selected generation |
+A version is application state, not a separate source file. The two IDE experiences read the selected version from the URL and browser storage.
 
-The selected version is application state, not a separate source file. Browser preferences and local demo data are intended to use `localStorage`.
+## How the build works
+
+GitHub Pages does not understand XTML source files by itself. The GitHub Actions workflow therefore:
+
+1. Checks out this repository and the XTML compiler repository.
+2. Installs and builds the TypeScript XTML compiler.
+3. Compiles all three source files into standalone HTML pages.
+4. Publishes the compiled `site/` directory to GitHub Pages.
+
+The generated HTML is a build artifact; the three `.xtml` files remain the editable source of truth.
+
+## Run locally
+
+Requirements: Node.js 20 or newer.
+
+Clone both repositories side by side, then run:
+
+```bash
+git clone https://github.com/anyelo888ra-ux/XTML-Versions.git
+git clone https://github.com/anyelo888ra-ux/XTML.git
+cd XTML
+npm install
+npm run build
+cd ../XTML-Versions
+mkdir -p site
+node ../XTML/dist/cli.js build index.xtml -o site/index.html
+node ../XTML/dist/cli.js build vscode.xtml -o site/vscode.html
+node ../XTML/dist/cli.js build vs.xtml -o site/vs.html
+```
+
+Open `site/index.html` in a browser.
+
+## Included interactions
+
+- Choose a VS Code release or Visual Studio generation.
+- Open the corresponding simulated IDE page.
+- Switch version without creating additional XTML source files.
+- VS Code: switch sidebar panels, change the open-file preview and show or hide the simulated terminal.
+- Visual Studio: show or hide the output panel and display a simulated build message.
+- Preserve the selected version in browser storage.
+
+**Important:** terminal and build panels are visual demonstrations. They do not execute commands, compile projects, debug programs or load real extensions. The catalog currently contains selected milestones, not every release.
 
 ## Technology
 
 - XTML, HTML, CSS and JavaScript.
-- React, Next.js and Svelte integrations may be explored where supported by the actual XTML compiler.
-- GitHub Actions and GitHub Pages for static deployment.
-- GitHub Copilot may assist with implementation, tests, documentation and debugging. All suggestions must be reviewed and validated.
+- The current XTML TypeScript compiler.
+- GitHub Actions and GitHub Pages.
 
-## GitHub Pages
-
-The workflow in `.github/workflows/pages.yml` deploys the static site from the repository root. Set **Settings → Pages → Build and deployment → Source → GitHub Actions**.
-
-The static website is served from `index.html`. GitHub Pages does not compile XTML by itself; the three XTML files remain source documents until a reproducible compiler step is added.
-
-## Run locally
-
-Open `index.html` in a browser or serve the repository root with a static file server. No package installation is required for the initial static prototype.
-
-## Principles
-
-- Free to explore in a browser; no IDE download is required.
-- Simulated features must be labeled honestly.
-- Do not claim mock terminals, debuggers, compilers or extension systems behave like their original counterparts.
-- Version names, release dates and feature histories must be verified before being presented as exhaustive.
+React, Next.js and Svelte are not required for this prototype.
 
 ## License
 
