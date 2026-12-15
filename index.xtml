@@ -1,0 +1,18 @@
+<app name="XTML Versions" version="0.1.0">
+  <head>
+    <title>XTML Versions — IDE History Explorer</title>
+    <theme mode="dark" color="#090e1b" accent="#16cdb0" />
+  </head>
+  <page route="/">
+    <container center="true">
+      <h1>XTML Versions</h1>
+      <text>Explore educational recreations of Visual Studio Code and Microsoft Visual Studio across selected releases.</text>
+      <button on:click="chooseVSCode">Explore Visual Studio Code</button>
+      <button on:click="chooseVisualStudio">Explore Microsoft Visual Studio</button>
+    </container>
+  </page>
+  <script>
+    function chooseVSCode() { document.querySelector('[data-product="vscode"]').click(); }
+    function chooseVisualStudio() { document.querySelector('[data-product="visualstudio"]').click(); }
+  </script>
+</app>
